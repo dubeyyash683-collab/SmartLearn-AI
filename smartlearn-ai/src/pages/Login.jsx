@@ -10,6 +10,10 @@ import {
 } from "lucide-react";
 import "./Login.css";
 
+const API_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://smartlearn-ai-production-6cc756de.up.railway.app";
+
 function Login({ onLogin, onShowRegister }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +29,7 @@ function Login({ onLogin, onShowRegister }) {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/auth/login",
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {
@@ -38,10 +42,8 @@ function Login({ onLogin, onShowRegister }) {
         }
       );
 
-      // Response ko pehle text ke form mein read karo
       const responseText = await response.text();
 
-      // Empty response handle karo
       let data = {};
 
       if (responseText) {

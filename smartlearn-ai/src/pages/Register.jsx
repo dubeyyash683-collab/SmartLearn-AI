@@ -2,6 +2,10 @@
 import { useState } from "react";
 import "./Register.css";
 
+const API_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://smartlearn-ai-production-6cc756de.up.railway.app";
+
 function Register({ onBackToLogin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -18,7 +22,6 @@ function Register({ onBackToLogin }) {
     setErrors({});
     setSuccess("");
 
-    // Frontend validation
     const newErrors = {};
 
     if (name.trim().length < 2) {
@@ -29,8 +32,8 @@ function Register({ onBackToLogin }) {
       newErrors.email = "Email is required.";
     }
 
-    if (password.length < 6) {
-      newErrors.password = "Password must contain at least 6 characters.";
+    if (password.length < 8) {
+      newErrors.password = "Password must contain at least 8 characters.";
     }
 
     if (password !== confirmPassword) {
@@ -46,7 +49,7 @@ function Register({ onBackToLogin }) {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/auth/register",
+        `${API_URL}/api/auth/register`,
         {
           method: "POST",
           headers: {
@@ -60,7 +63,6 @@ function Register({ onBackToLogin }) {
         }
       );
 
-      // Safely read backend response
       const responseText = await response.text();
 
       let data = {};
@@ -122,8 +124,6 @@ function Register({ onBackToLogin }) {
       <p>Start your learning journey with us.</p>
 
       <form onSubmit={handleRegister}>
-
-        {/* Name */}
         <div className="register-field">
           <input
             type="text"
@@ -140,7 +140,6 @@ function Register({ onBackToLogin }) {
           )}
         </div>
 
-        {/* Email */}
         <div className="register-field">
           <input
             type="email"
@@ -157,7 +156,6 @@ function Register({ onBackToLogin }) {
           )}
         </div>
 
-        {/* Password */}
         <div className="register-field">
           <input
             type="password"
@@ -174,7 +172,6 @@ function Register({ onBackToLogin }) {
           )}
         </div>
 
-        {/* Confirm Password */}
         <div className="register-field">
           <input
             type="password"
@@ -209,7 +206,6 @@ function Register({ onBackToLogin }) {
           Already have an account?
           <span onClick={onBackToLogin}> Login</span>
         </p>
-
       </form>
     </div>
   );

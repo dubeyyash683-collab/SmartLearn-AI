@@ -31,7 +31,9 @@ import "./App.css";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-
+const API_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://smartlearn-ai-production-6cc756de.up.railway.app";
 function formatFileSize(bytes) {
   if (!bytes) {
     return "0 KB";
@@ -205,7 +207,7 @@ const [chatError, setChatError] = useState("");
 
       try {
         const response = await fetch(
-          "http://localhost:8080/api/auth/me",
+          `${API_URL}/api/auth/me`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -244,7 +246,7 @@ const [chatError, setChatError] = useState("");
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/documents",
+        `${API_URL}/api/documents`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -340,7 +342,7 @@ const [chatError, setChatError] = useState("");
     try {
       // Upload PDF
       const response = await fetch(
-        "http://localhost:8080/api/documents/upload",
+        `${API_URL}/api/documents/upload`,
         {
           method: "POST",
           headers: {
@@ -384,7 +386,7 @@ const [chatError, setChatError] = useState("");
       setExtracting(true);
 
       const extractResponse = await fetch(
-        `http://localhost:8080/api/documents/${responseData.id}/extract`,
+        `${API_URL}/api/documents/${responseData.id}/extract`,
         {
           method: "POST",
           headers: {
@@ -449,7 +451,7 @@ await handleGenerateLearningPath(responseData.id);
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/learning-paths/generate/${documentId}`,
+       `${API_URL}/api/learning-paths/generate/${documentId}`,
         {
           method: "POST",
           headers: {
@@ -508,7 +510,7 @@ const handleStartQuiz = async (topic) => {
 
   try {
     const response = await fetch(
-      "http://localhost:8080/api/learning-paths/generate-quiz",
+      `${API_URL}/api/learning-paths/generate-quiz`,
       {
         method: "POST",
         headers: {
@@ -586,7 +588,7 @@ const handleSendMessage = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:8080/api/learning-paths/chat",
+     `${API_URL}/api/learning-paths/chat`,
       {
         method: "POST",
         headers: {
