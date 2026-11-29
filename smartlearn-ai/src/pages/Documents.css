@@ -1,0 +1,127 @@
+.documents-page {
+  padding: 30px;
+  color: #1e293b;
+}
+
+.documents-page h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.documents-page p {
+  color: #64748b;
+  font-size: 15px;
+}
+.documents-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  margin-bottom: 25px;
+}
+
+.documents-header h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.documents-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.upload-btn {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.document-list{
+    margin-top: 35px;
+}
+.document-list h2{
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #1e293b;
+
+}
+.document-card{
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.document-card h3{
+    font-size: 15px;
+    color: #1e293b;
+
+}
+.document-card p{
+    font-size: 13px;
+    color: #64748b;
+}
+/**=========================================================================**/
+.action-buttons {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-btn {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: white;
+}
+
+.summary-btn {
+  background-color: #3b82f6;
+}
+
+.summary-btn:hover {
+  background-color: #2563eb;
+}
+
+.ask-btn {
+  background-color: #8b5cf6;
+}
+
+.ask-btn:hover {
+  background-color: #7c3aed;
+}
+
+.quiz-btn {
+  background-color: #10b981;
+}
+
+.quiz-btn:hover {
+  background-color: #059669;
+}
+
+/*** ================================*/
+.pdf-preview {
+  width: 100%;
+  height: 400px;
+  margin: 20px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.pdf-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}

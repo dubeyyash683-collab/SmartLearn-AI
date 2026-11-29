@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+dist-ssr/
+**/target/
+
+# IDE
+.vscode/
+.idea/
+
+# Backup archives
+*.zip
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Uploaded files
+**/uploads/
