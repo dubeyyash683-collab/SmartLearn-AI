@@ -16,7 +16,10 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/learning-paths")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://smart-learn-ai-henna.vercel.app"
+})
 public class LearningPathController {
 
     private final DocumentService documentService;
