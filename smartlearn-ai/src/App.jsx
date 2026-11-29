@@ -936,7 +936,7 @@ const handleSendMessage = async () => {
        <button
   type="button"
   className="study-send-button"
-  onClick={handleSendMessage}
+onClick={handleGenerateLearningPathFromText}
   disabled={!studyPrompt.trim() || chatLoading}
 >
   {chatLoading ? "Thinking..." : "Ask AI"}
