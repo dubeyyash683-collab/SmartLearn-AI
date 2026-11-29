@@ -491,6 +491,63 @@ await handleGenerateLearningPath(responseData.id);
       setGeneratingLearningPath(false);
     }
   };
+  // Generate AI Learning Path from typed topic
+const handleGenerateLearningPathFromText = async () => {
+  const topic = studyPrompt.trim();
+
+  if (!topic) return;
+
+  const token = sessionStorage.getItem("token");
+
+  if (!token) {
+    setLearningPathError("Please login again.");
+    return;
+  }
+
+  setGeneratingLearningPath(true);
+  setLearningPathError("");
+  setLearningPath(null);
+  setStudyPrompt("");
+
+  try {
+    const response = await fetch(
+      `${API_URL}/api/learning-paths/generate-from-text`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ topic }),
+      }
+    );
+
+    const responseText = await response.text();
+    let data = {};
+
+    try {
+      data = responseText ? JSON.parse(responseText) : {};
+    } catch {
+      throw new Error("Invalid server response.");
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || data.message || "Learning path generation failed."
+      );
+    }
+
+    const parsedLearningPath = parseLearningPath(data.learningPath);
+
+    setLearningPath(parsedLearningPath);
+    setActivePage("Dashboard");
+
+  } catch (error) {
+    setLearningPathError(error.message);
+  } finally {
+    setGeneratingLearningPath(false);
+  }
+};
 // Generate Quiz
 const handleStartQuiz = async (topic) => {
   const token = sessionStorage.getItem("token");
